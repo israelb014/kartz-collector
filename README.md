@@ -31,3 +31,9 @@ Hazi Hinam, Cofix, Wolt Market, Quik, Meshmat, Yesh Hesed, Netiv HaHesed: no fil
 
 Some stores appear in the store file without a recent price file (for example Fresh Market 46/73, Super Sapir 92/123, Salach Dabach 6/12). They are skipped.
 Online and dark stores (online, Wolt, warehouse) are filtered out by name.
+
+## Store locations v2 (2026-12-13)
+- `geocode.py` v2 first looks for the shop itself in OSM: a list of the city's supermarkets, convenience stores, gas stations and pharmacies, matched by chain name and then by street or branch name. Next it tries a house-level address (structured search, then free text) after cleaning the address ("סניף", floor, shopping centre, mall). If it only finds a street, it uses the street.
+- Approximate (`approx: true` + `clat/clng` = city centre): street level (`r`), city centre (`c`), found without a city (`f`).
+- `fixes.py pull|push`: community location fixes from Firestore into the cache, and the index into `stores/` in Firestore (which the Security Rules check report ranges against). It authenticates anonymously, using `KARTZ_INGEST_KEY`.
+- Retry run of the 712 approximate stores: 148 became exact (133 the shop itself in OSM, 15 by address), 64 were placed on their street, 33 found without a city. 439 are still at the city centre and 28 have no location. 1,859 Nominatim requests in 34 minutes.

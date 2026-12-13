@@ -58,6 +58,10 @@ jobs:
           if [ -n "$CHAINS" ]; then ARGS="$ARGS --chain $CHAINS"; fi
           if [ -n "$MAXS" ]; then ARGS="$ARGS --max-stores $MAXS"; fi
           python collect.py $ARGS 2>&1 | grep -v InsecureRequestWarning | tee collect.log
+      - name: Community location fixes (Firestore → geocache)
+        if: steps.guard.outputs.holy == '0'
+        continue-on-error: true
+        run: python fixes.py pull
       - name: Geocode (cached; Nominatim 1/s)
         if: steps.guard.outputs.holy == '0'
         env: { GEO_BUDGET: '2400' }
@@ -68,6 +72,11 @@ jobs:
           KARTZ_URL: ${{ secrets.KARTZ_URL }}
           KARTZ_INGEST_KEY: ${{ secrets.KARTZ_INGEST_KEY }}
         run: python upload.py
+      - name: Store locations for the Security Rules (index → Firestore stores/)
+        if: steps.guard.outputs.holy == '0'
+        env:
+          KARTZ_INGEST_KEY: ${{ secrets.KARTZ_INGEST_KEY }}
+        run: python fixes.py push
       - name: Save the geocode cache
         if: steps.guard.outputs.holy == '0' && always()
         run: |
