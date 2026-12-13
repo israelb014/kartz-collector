@@ -1,0 +1,367 @@
+{
+ "_note": "Kartz: verified wirings (probe.py, verified against each chain's own files). kind: super / convenience / pharm.",
+ "chains": {
+  "shufersal": {
+   "heb": "שופרסל",
+   "kind": "super",
+   "wiring": {
+    "portal": "shufersal"
+   },
+   "chain_id": "7290027600007",
+   "chain_name": "שופרסל",
+   "size_hint": 416
+  },
+  "ramilevi": {
+   "heb": "רמי לוי",
+   "kind": "super",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "RamiLevi"
+   },
+   "chain_id": "7290058140886",
+   "chain_name": "רמי לוי שיווק השקמה",
+   "size_hint": 99
+  },
+  "yohananof": {
+   "heb": "יוחננוף",
+   "kind": "super",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "yohananof"
+   },
+   "chain_id": "7290803800003",
+   "chain_name": "מ. יוחננוף ובניו",
+   "size_hint": 51
+  },
+  "osherad": {
+   "heb": "אושר עד",
+   "kind": "super",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "osherad"
+   },
+   "chain_id": "7290103152017",
+   "chain_name": "אושר עד",
+   "size_hint": 24
+  },
+  "tivtaam": {
+   "heb": "טיב טעם",
+   "kind": "super",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "TivTaam"
+   },
+   "chain_id": "7290873255550",
+   "chain_name": "טיב טעם",
+   "size_hint": 54
+  },
+  "keshet": {
+   "heb": "קשת טעמים",
+   "kind": "super",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "Keshet"
+   },
+   "chain_id": "7290785400000",
+   "chain_name": "קשת טעמים",
+   "size_hint": 28
+  },
+  "stopmarket": {
+   "heb": "סטופ מרקט",
+   "kind": "super",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "Stop_Market"
+   },
+   "chain_id": "7290639000004",
+   "chain_name": "סטופמרקט",
+   "size_hint": 11
+  },
+  "salachd": {
+   "heb": "סאלח דבאח",
+   "kind": "super",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "SalachD"
+   },
+   "chain_id": "7290526500006",
+   "chain_name": "Dabach",
+   "size_hint": 12
+  },
+  "politzer": {
+   "heb": "פוליצר",
+   "kind": "super",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "politzer"
+   },
+   "chain_id": "7291059100008",
+   "chain_name": "פוליצר",
+   "size_hint": 8
+  },
+  "doralon": {
+   "heb": "דור אלון",
+   "kind": "convenience",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "doralon"
+   },
+   "chain_id": "7290492000005",
+   "chain_name": "Dor Alon",
+   "size_hint": 157
+  },
+  "freshmarket": {
+   "heb": "פרש מרקט",
+   "kind": "super",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "freshmarket"
+   },
+   "chain_id": "7290876100000",
+   "chain_name": "פרש מרקט",
+   "size_hint": 73
+  },
+  "yellow": {
+   "heb": "יילו (פז)",
+   "kind": "convenience",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "Paz_bo",
+    "password": "paz468"
+   },
+   "chain_id": "7290644700005",
+   "chain_name": "פז קמעונאות ואנרגיה בע\"מ",
+   "size_hint": 242
+  },
+  "superyuda": {
+   "heb": "סופר יודה",
+   "kind": "super",
+   "wiring": {
+    "portal": "cerberus",
+    "username": "yuda_ho",
+    "password": "Yud@147"
+   },
+   "chain_id": "7290058177776",
+   "chain_name": "סופר יודה",
+   "size_hint": 26
+  },
+  "carrefour": {
+   "heb": "קרפור",
+   "kind": "super",
+   "wiring": {
+    "portal": "htmlindex",
+    "base": "https://prices.carrefour.co.il/",
+    "file_url": "/{path}/{name}",
+    "url_vars": {
+     "path": "const\\s+path\\s*=\\s*'([^']+)'"
+    },
+    "chain_id": "7290055700007"
+   },
+   "chain_id": "7290055700007",
+   "chain_name": "קרפור",
+   "size_hint": 147
+  },
+  "bareket": {
+   "heb": "סופר ברקת",
+   "kind": "super",
+   "wiring": {
+    "portal": "bina",
+    "prefix": "superbareket",
+    "chain_id": "7290875100001"
+   },
+   "chain_id": "7290875100001",
+   "chain_name": "סופר ברקת קמעונאות בע\"מ",
+   "size_hint": 15
+  },
+  "shukhair": {
+   "heb": "שוק העיר",
+   "kind": "super",
+   "wiring": {
+    "portal": "bina",
+    "prefix": "shuk-hayir",
+    "chain_id": "7290058148776"
+   },
+   "chain_id": "7290058148776",
+   "chain_name": "שוק העיר (ט.ע.מ.ס.) בע\"מ",
+   "size_hint": 26
+  },
+  "zolvebegadol": {
+   "heb": "זול ובגדול",
+   "kind": "super",
+   "wiring": {
+    "portal": "bina",
+    "prefix": "zolvebegadol",
+    "chain_id": "7290058173198"
+   },
+   "chain_id": "7290058173198",
+   "chain_name": "זול ובגדול בע\"מ",
+   "size_hint": 35
+  },
+  "maayan2000": {
+   "heb": "מעיין אלפיים",
+   "kind": "super",
+   "wiring": {
+    "portal": "bina",
+    "prefix": "maayan2000",
+    "chain_id": "7290058159628"
+   },
+   "chain_id": "7290058159628",
+   "chain_name": "ג.מ. מעיין אלפיים (07) בע\"מ",
+   "size_hint": 38
+  },
+  "kingstore": {
+   "heb": "קינג סטור",
+   "kind": "super",
+   "wiring": {
+    "portal": "bina",
+    "prefix": "kingstore",
+    "chain_id": "7290058108879"
+   },
+   "chain_id": "7290058108879",
+   "chain_name": "אלמשהדאוי קינג סטור בע\"מ",
+   "size_hint": 48
+  },
+  "shefa": {
+   "heb": "שפע ברכת השם",
+   "kind": "super",
+   "wiring": {
+    "portal": "bina",
+    "prefix": "shefabirkathashem",
+    "chain_id": "7290058134977"
+   },
+   "chain_id": "7290058134977",
+   "chain_name": "שפע ברכת השם בע\"מ",
+   "size_hint": 22
+  },
+  "ktshivuk": {
+   "heb": "קשת שיווק",
+   "kind": "super",
+   "wiring": {
+    "portal": "bina",
+    "prefix": "ktshivuk",
+    "chain_id": "7290058160839"
+   },
+   "chain_id": "7290058289400",
+   "chain_name": "קי טי יבוא ושווק בע\"מ",
+   "size_hint": 4
+  },
+  "supersapir": {
+   "heb": "סופר ספיר",
+   "kind": "super",
+   "wiring": {
+    "portal": "bina",
+    "prefix": "supersapir",
+    "chain_id": "7290058149278"
+   },
+   "chain_id": "7290058156016",
+   "chain_name": "ראי מרקט",
+   "size_hint": 131
+  },
+  "citymarket": {
+   "heb": "סיטי מרקט",
+   "kind": "super",
+   "wiring": {
+    "portal": "bina",
+    "prefix": "citymarketkiryatgat",
+    "chain_id": "7290058197699"
+   },
+   "chain_id": "7290058266241",
+   "chain_name": "סיטי מרקט חברה ראשית",
+   "size_hint": 73
+  },
+  "goodpharm": {
+   "heb": "גוד פארם",
+   "kind": "pharm",
+   "wiring": {
+    "portal": "bina",
+    "prefix": "goodpharm",
+    "chain_id": "7290058197699"
+   },
+   "chain_id": "7290058197699",
+   "chain_name": "גוד פארם בע\"מ",
+   "size_hint": 85
+  },
+  "victory": {
+   "heb": "ויקטורי",
+   "kind": "super",
+   "wiring": {
+    "portal": "nibit",
+    "chain_id": "7290696200003"
+   },
+   "chain_id": "7290696200003",
+   "chain_name": "ויקטורי",
+   "size_hint": 70
+  },
+  "mahsanei": {
+   "heb": "מחסני השוק",
+   "kind": "super",
+   "wiring": {
+    "portal": "nibit",
+    "chain_id": "7290661400001"
+   },
+   "chain_id": "7290661400001",
+   "chain_name": "מחסני השוק",
+   "size_hint": 72
+  },
+  "hcohen": {
+   "heb": "ח. כהן",
+   "kind": "super",
+   "wiring": {
+    "portal": "nibit",
+    "chain_id": "7290455000004"
+   },
+   "chain_id": "7290455000004",
+   "chain_name": "",
+   "size_hint": 5
+  },
+  "superpharm": {
+   "heb": "סופר-פארם",
+   "kind": "pharm",
+   "wiring": {
+    "portal": "htmlindex",
+    "base": "https://prices.super-pharm.co.il/",
+    "paginate": true
+   },
+   "chain_id": "7290172900007",
+   "chain_name": "סופר פארם ישראל",
+   "size_hint": 307
+  }
+ },
+ "skipped": [
+  {
+   "chain": "hazihinam",
+   "heb": "חצי חינם",
+   "why": "PortalError: 3 price files but no stores file"
+  },
+  {
+   "chain": "cofix",
+   "heb": "סופר קופיקס",
+   "why": "PortalError: 0 price files"
+  },
+  {
+   "chain": "wolt",
+   "heb": "וולט מרקט",
+   "why": "PortalError: [wolt] https://wm-gateway.wolt.com/isr-prices/public/v1/index.html listed no archive links"
+  },
+  {
+   "chain": "quik",
+   "heb": "קוויק",
+   "why": "ConnectionError: HTTPSConnectionPool(host='prices.quik.co.il', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"<urllib3.connection.HTTPSConnection ob"
+  },
+  {
+   "chain": "meshmat",
+   "heb": "משנת יוסף",
+   "why": "PortalError: [meshmat] https://chp-kt.pages.dev/ listed no archive links"
+  },
+  {
+   "chain": "yeshhesed",
+   "heb": "יש חסד",
+   "why": "PortalError: [yeshhesed] dir listing was not JSON — login for user 'YeshHesed' probably failed (HTTP 401)"
+  },
+  {
+   "chain": "netivhesed",
+   "heb": "נתיב החסד",
+   "why": "PortalError: [netivhesed] dir listing was not JSON — login for user 'NetivHesed' probably failed (HTTP 401)"
+  }
+ ]
+}

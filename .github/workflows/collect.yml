@@ -1,0 +1,88 @@
+name: Kartz daily prices
+# איסוף לילי של מחירי כל הסניפים בארץ → Cloudflare (Worker + D1) של Kartz.
+# ראשון–שישי בלילה (01:00–02:00 שעון ישראל). לא בשבת ולא בחג: גם הלוח עצמו מדלג על ליל שבת,
+# וגם הצעד הראשון בודק ב-Hebcal (רמלה) שלא נמצאים בין הדלקת נרות להבדלה.
+on:
+  schedule:
+    - cron: '0 23 * * 0-4,6'
+  workflow_dispatch:
+    inputs:
+      chains:   { description: 'רשתות (מופרד בפסיק, ריק = הכל)', required: false, default: '' }
+      max_stores: { description: 'מקסימום סניפים לרשת (לבדיקה)', required: false, default: '' }
+
+permissions:
+  contents: write
+
+concurrency: { group: collect, cancel-in-progress: false }
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Shabbat / Yom Tov guard (Hebcal, Ramla)
+        id: guard
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, urllib.request, datetime as dt
+          from zoneinfo import ZoneInfo
+          now = dt.datetime.now(ZoneInfo("Asia/Jerusalem"))
+          try:
+              d = json.load(urllib.request.urlopen("https://www.hebcal.com/shabbat?cfg=json&geonameid=293768&M=on", timeout=20))
+              items = sorted((dt.datetime.fromisoformat(i["date"]), i["category"]) for i in d["items"] if i["category"] in ("candles", "havdalah"))
+              holy = False
+              for i, (t, c) in enumerate(items):
+                  if c == "candles" and t <= now:
+                      nxt = next((t2 for t2, c2 in items[i+1:] if c2 == "havdalah"), None)
+                      if nxt and now < nxt: holy = True
+          except Exception:
+              holy = (now.weekday() == 4 and now.hour >= 15) or (now.weekday() == 5 and now.hour < 20)
+          print("holy=" + ("1" if holy else "0"))
+          PY
+          cat "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.holy == '0'
+      - uses: actions/setup-python@v5
+        if: steps.guard.outputs.holy == '0'
+        with: { python-version: '3.12' }
+      - if: steps.guard.outputs.holy == '0'
+        run: pip -q install requests
+      - name: Collect
+        if: steps.guard.outputs.holy == '0'
+        env:
+          CHAINS: ${{ github.event.inputs.chains }}
+          MAXS: ${{ github.event.inputs.max_stores }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          ARGS=""
+          if [ -n "$CHAINS" ]; then ARGS="$ARGS --chain $CHAINS"; fi
+          if [ -n "$MAXS" ]; then ARGS="$ARGS --max-stores $MAXS"; fi
+          python collect.py $ARGS 2>&1 | grep -v InsecureRequestWarning | tee collect.log
+      - name: Geocode (cached; Nominatim 1/s)
+        if: steps.guard.outputs.holy == '0'
+        env: { GEO_BUDGET: '2400' }
+        run: python geocode.py
+      - name: Upload to Cloudflare
+        if: steps.guard.outputs.holy == '0'
+        env:
+          KARTZ_URL: ${{ secrets.KARTZ_URL }}
+          KARTZ_INGEST_KEY: ${{ secrets.KARTZ_INGEST_KEY }}
+        run: python upload.py
+      - name: Save the geocode cache
+        if: steps.guard.outputs.holy == '0' && always()
+        run: |
+          git config user.name "kartz-collector"; git config user.email "actions@users.noreply.github.com"
+          git add geocache.json
+          git diff --cached --quiet || { git commit -qm "geocache: $(date -u +%F)"; git push -q; }
+      - name: Summary
+        if: steps.guard.outputs.holy == '0' && always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("out/run.json"))
+          ok = [c for c in r["chains"] if c["ok"]]
+          print(f"### {len(ok)}/{len(r['chains'])} רשתות, {sum(c['with_prices'] for c in ok)} סניפים, איסוף {r['sec']/60:.1f} דק'")
+          print("| רשת | סניפים | מוצרים | שניות | שגיאה |\n|---|---|---|---|---|")
+          for c in r["chains"]:
+              print(f"| {c['heb']} | {c['with_prices']}/{c['stores']} | {c['items']} | {c['sec']} | {c.get('error','') if not c['ok'] else ''} |")
+          PY
